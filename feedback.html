@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 500px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .feedback-list {
+            margin-top: 20px;
+        }
+        .feedback-item {
+            background: #e9ecef;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="container">
+        <h2>Feedback Form</h2>
+        <input type="text" id="name" placeholder="Your Name" required>
+        <textarea id="message" placeholder="Your Feedback" required></textarea>
+        <button onclick="submitFeedback()">Submit</button>
+        <div class="feedback-list" id="feedbackList"></div>
+    </div>
+
+    <script>
+        function submitFeedback() {
+            var name = document.getElementById("name").value;
+            var message = document.getElementById("message").value;
+            if (name && message) {
+                var feedbackList = document.getElementById("feedbackList");
+                var feedbackItem = document.createElement("div");
+                feedbackItem.classList.add("feedback-item");
+                feedbackItem.innerHTML = `<strong>${name}:</strong> ${message}`;
+                feedbackList.appendChild(feedbackItem);
+                document.getElementById("name").value = "";
+                document.getElementById("message").value = "";
+            } else {
+                alert("Please enter both name and feedback.");
+            }
+        }
+    </script>
+</body>
+</html>

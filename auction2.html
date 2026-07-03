@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstract Waves - Auction</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Live Auction: Abstract Waves</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="faq.html">FAQ</a>
+        </nav>
+    </header>
+
+    <section class="auction-container">
+        <img src="https://media.istockphoto.com/id/1383467905/photo/sea-oil-painting-abstract-turquoise-seascape.jpg?s=1024x1024&w=is&k=20&c=oF1e16UyScLAegje-8P4PA1fkIwKk8i5lr44o3_cApA=" alt="Auction Artwork" width=150px>
+        <h2>Abstract Waves</h2>
+        <p>Artist: Jane Smith</p>
+        <p>Starting Bid: Rs.200</p>
+        <p>feedback: </p>
+
+        <div class="auction-timer">
+            <p>Time Left: <span id="timer2">30:00</span></p>
+        </div>
+
+        <div class="bidding-section">
+            <input type="number" id="bid2" placeholder="Enter your bid">
+            <button onclick="placeBid('bid2', 'history2')">Place Bid</button>
+            <ul id="history2"></ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Art Auction House</p>
+    </footer>
+
+    <script src="auction.js"></script>
+</body>
+</html>
